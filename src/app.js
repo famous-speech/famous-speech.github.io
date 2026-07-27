@@ -1,4 +1,4 @@
-import { speeches } from "./speeches.js?v=20260727-4";
+import { speeches } from "./speeches.js?v=20260727-5";
 
 const app = document.querySelector("#app");
 const contentCache = new Map();
@@ -29,7 +29,7 @@ async function loadParagraphs(speech) {
   if (contentCache.has(speech.id)) return contentCache.get(speech.id);
 
   try {
-    const response = await fetch(`${speech.content_path}?v=20260727-4`);
+    const response = await fetch(`${speech.content_path}?v=20260727-5`);
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     const data = await response.json();
     contentCache.set(speech.id, data.paragraphs);
@@ -81,7 +81,7 @@ async function renderSpeech(speech) {
     <main class="reader">
       <a class="back-link" href="#">← 演讲列表</a>
       <button class="language-toggle" type="button" data-toggle-language>
-        ${language === "zh" ? "English" : "中文"}
+        ${language === "zh" ? "中文" : "English"}
       </button>
       <header class="speech-header">
         <h1>${escapeHtml(language === "zh" ? speech.title_zh : speech.title)}</h1>
