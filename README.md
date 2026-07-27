@@ -4,6 +4,7 @@
 
 - Warren Buffett, `Lecture and Q&A at the University of Florida`, 1998-10-15
 - Charlie Munger, `The Psychology of Human Misjudgment`, Harvard, 1995 原始演讲版
+- Charlie Munger, `How to Guarantee a Life of Misery`, Harvard School, 1986-06-13
 
 ## 内容原则
 

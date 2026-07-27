@@ -61,7 +61,7 @@ async function loadParagraphs(speech) {
   if (!speech.content_path) return speech.paragraphs;
   if (contentCache.has(speech.id)) return contentCache.get(speech.id);
   try {
-    const response = await fetch(`${speech.content_path}?v=20260727-2`);
+    const response = await fetch(`${speech.content_path}?v=20260727-3`);
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     const data = await response.json();
     contentCache.set(speech.id, data.paragraphs);

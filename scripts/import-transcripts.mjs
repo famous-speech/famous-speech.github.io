@@ -13,18 +13,29 @@ const speeches = [
     id: "charlie-munger-psychology-human-misjudgment-harvard-1995",
     sourcePath: "/tmp/munger.html",
     type: "jamesClearHtml"
+  },
+  {
+    id: "charlie-munger-how-to-guarantee-a-life-of-misery-harvard-school-1986",
+    sourcePath: "/tmp/munger-1986-jamesclear.html",
+    type: "jamesClearHtml"
   }
 ];
 
-for (const speech of speeches) {
+const requestedIds = new Set(process.argv.slice(2));
+const selectedSpeeches =
+  requestedIds.size === 0 ? speeches : speeches.filter((speech) => requestedIds.has(speech.id));
+
+for (const speech of selectedSpeeches) {
   const raw = await readFile(speech.sourcePath, "utf8");
   const paragraphs =
     speech.type === "pdfText" ? parsePdfText(raw) : parseJamesClearHtml(raw);
 
+  const existingTranslations = await loadExistingTranslations(speech.id);
+
   const records = paragraphs.map((en, index) => ({
     id: `p${String(index + 1).padStart(4, "0")}`,
     en,
-    zh: ""
+    zh: existingTranslations.get(en) ?? ""
   }));
 
   const dir = path.join(root, "content", "speeches", speech.id);
@@ -35,6 +46,10 @@ for (const speech of speeches) {
     "utf8"
   );
   console.log(`${speech.id}: ${records.length} paragraphs`);
+}
+
+if (selectedSpeeches.length === 0) {
+  throw new Error(`No matching speeches for ids: ${[...requestedIds].join(", ")}`);
 }
 
 function parsePdfText(raw) {
@@ -76,9 +91,29 @@ function parseJamesClearHtml(html) {
         .replace(/\s+/g, " ")
         .trim()
     );
+    if (isNonTranscriptParagraph(text)) break;
     if (text) paragraphs.push(text);
   }
   return paragraphs;
+}
+
+async function loadExistingTranslations(id) {
+  const file = path.join(root, "content", "speeches", id, "bilingual.json");
+  try {
+    const data = JSON.parse(await readFile(file, "utf8"));
+    return new Map(data.paragraphs.map((paragraph) => [paragraph.en, paragraph.zh]));
+  } catch {
+    return new Map();
+  }
+}
+
+function isNonTranscriptParagraph(text) {
+  return (
+    text.startsWith("This transcript was originally published") ||
+    text.startsWith("Thanks for reading.") ||
+    text.startsWith("James Clear writes") ||
+    text.startsWith("Click here to learn more")
+  );
 }
 
 function decodeHtml(value) {

@@ -74,5 +74,41 @@ export const speeches = [
         zh: "正在加载已授权的 1995 年哈佛原始演讲稿。"
       }
     ]
+  },
+  {
+    id: "charlie-munger-how-to-guarantee-a-life-of-misery-harvard-school-1986",
+    speaker: "Charlie Munger",
+    speaker_zh: "查理·芒格",
+    title: "How to Guarantee a Life of Misery",
+    title_zh: "如何保证自己过上痛苦的一生",
+    date: "1986-06-13",
+    location: "Harvard School",
+    location_zh: "哈佛学校",
+    status: "published",
+    content_path:
+      "content/speeches/charlie-munger-how-to-guarantee-a-life-of-misery-harvard-school-1986/bilingual.json",
+    summary:
+      "Munger used reverse advice to explain habits that reliably produce misery, including unreliability, resentment, envy, and refusing to learn from others.",
+    summary_zh:
+      "芒格用反向建议讲述那些稳定制造痛苦的习惯，包括不可靠、怨恨、嫉妒，以及拒绝从他人经验中学习。",
+    sources: [
+      {
+        label: "Transcript mirror",
+        url: "https://jamesclear.com/great-speeches/how-to-guarantee-a-life-of-misery-by-charlie-munger"
+      },
+      {
+        label: "Stripe Press Poor Charlie's Almanack reference",
+        url: "https://www.stripe.press/poor-charlies-almanack/talk-one"
+      }
+    ],
+    notes_zh:
+      "这篇是 1986 年 6 月 13 日 Harvard School 毕业演讲，常见标题为 How to Guarantee a Life of Misery。这里的 Harvard School 不是 Harvard University。",
+    paragraphs: [
+      {
+        id: "loading",
+        en: "Loading authorized 1986 Harvard School transcript.",
+        zh: "正在加载已授权的 1986 年哈佛学校演讲稿。"
+      }
+    ]
   }
 ];
