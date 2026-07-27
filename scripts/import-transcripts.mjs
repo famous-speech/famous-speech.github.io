@@ -27,8 +27,10 @@ const selectedSpeeches =
 
 for (const speech of selectedSpeeches) {
   const raw = await readFile(speech.sourcePath, "utf8");
-  const paragraphs =
-    speech.type === "pdfText" ? parsePdfText(raw) : parseJamesClearHtml(raw);
+  const paragraphs = postProcessParagraphs(
+    speech.id,
+    speech.type === "pdfText" ? parsePdfText(raw) : parseJamesClearHtml(raw)
+  );
 
   const existingTranslations = await loadExistingTranslations(speech.id);
 
@@ -95,6 +97,25 @@ function parseJamesClearHtml(html) {
     if (text) paragraphs.push(text);
   }
   return paragraphs;
+}
+
+function postProcessParagraphs(id, paragraphs) {
+  if (id !== "charlie-munger-how-to-guarantee-a-life-of-misery-harvard-school-1986") {
+    return paragraphs;
+  }
+
+  const output = [];
+  for (let index = 0; index < paragraphs.length; index++) {
+    const paragraph = paragraphs[index];
+    const next = paragraphs[index + 1];
+    if (paragraph.endsWith("2) Envy; and") && next === "3) Resentment.") {
+      output.push(`${paragraph} ${next}`);
+      index++;
+    } else {
+      output.push(paragraph);
+    }
+  }
+  return output;
 }
 
 async function loadExistingTranslations(id) {
