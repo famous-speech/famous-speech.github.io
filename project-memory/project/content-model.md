@@ -16,7 +16,6 @@ Each speech has:
 - `date`
 - `location` and `location_zh`
 - `status`
-- `summary` and `summary_zh`
 - `sources`
 - `content_path`
 - fallback `paragraphs`

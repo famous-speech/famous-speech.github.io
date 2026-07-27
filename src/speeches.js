@@ -11,10 +11,6 @@ export const speeches = [
     status: "published",
     content_path:
       "content/speeches/warren-buffett-university-of-florida-1998/bilingual.json",
-    summary:
-      "Buffett spoke with MBA students about investing, business quality, reputation, personal habits, and decision-making.",
-    summary_zh:
-      "巴菲特与 MBA 学生讨论投资、企业质量、声誉、个人习惯和决策方式。",
     sources: [
       {
         label: "University of Florida article",
@@ -51,10 +47,6 @@ export const speeches = [
     status: "published",
     content_path:
       "content/speeches/charlie-munger-psychology-human-misjudgment-harvard-1995/bilingual.json",
-    summary:
-      "Munger presented a framework of psychological tendencies that can drive poor judgment, especially when several tendencies reinforce one another.",
-    summary_zh:
-      "芒格提出一套解释误判的心理倾向框架，重点讨论多种倾向相互叠加时如何放大错误判断。",
     sources: [
       {
         label: "1995 Harvard transcript mirror",
@@ -87,10 +79,6 @@ export const speeches = [
     status: "published",
     content_path:
       "content/speeches/charlie-munger-how-to-guarantee-a-life-of-misery-harvard-school-1986/bilingual.json",
-    summary:
-      "Munger used reverse advice to explain habits that reliably produce misery, including unreliability, resentment, envy, and refusing to learn from others.",
-    summary_zh:
-      "芒格用反向建议讲述那些稳定制造痛苦的习惯，包括不可靠、怨恨、嫉妒，以及拒绝从他人经验中学习。",
     sources: [
       {
         label: "Transcript mirror",
