@@ -1,4 +1,4 @@
-import { speeches } from "./speeches.js?v=20260727-7";
+import { speeches } from "./speeches.js?v=20260727-8";
 
 const app = document.querySelector("#app");
 const contentCache = new Map();
@@ -29,7 +29,7 @@ async function loadParagraphs(speech) {
   if (contentCache.has(speech.id)) return contentCache.get(speech.id);
 
   try {
-    const response = await fetch(`${speech.content_path}?v=20260727-7`);
+    const response = await fetch(`${speech.content_path}?v=20260727-8`);
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     const data = await response.json();
     contentCache.set(speech.id, data.paragraphs);
