@@ -24,4 +24,4 @@ Each paragraph has the same stable `id` with both `en` and `zh`.
 
 ## Rights Boundary
 
-Do not commit complete scraped transcripts from third-party pages unless the user confirms publication rights or the source license clearly allows redistribution. Chinese translation should be generated from the confirmed English source.
+The user has confirmed redistribution authorization for the first batch. Use the authorized English version as the source text for ingestion and record source/version notes. Chinese translation should be generated from that confirmed English source.
