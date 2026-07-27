@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { speeches } from "../src/speeches.js";
 
 const errors = [];
@@ -44,16 +45,19 @@ for (const speech of speeches) {
     continue;
   }
 
-  const paragraphIds = new Set();
-  for (const paragraph of speech.paragraphs) {
-    requireString(paragraph, "id", `${speech.id}: paragraph`);
-    requireString(paragraph, "en", `${speech.id}: paragraph ${paragraph.id}`);
-    requireString(paragraph, "zh", `${speech.id}: paragraph ${paragraph.id}`);
+  validateParagraphs(speech.id, speech.paragraphs);
 
-    if (paragraphIds.has(paragraph.id)) {
-      errors.push(`${speech.id}: duplicate paragraph id: ${paragraph.id}`);
+  if (speech.content_path) {
+    try {
+      const data = JSON.parse(await readFile(speech.content_path, "utf8"));
+      if (!Array.isArray(data.paragraphs) || data.paragraphs.length === 0) {
+        errors.push(`${speech.id}: content_path paragraphs must be a non-empty array`);
+      } else {
+        validateParagraphs(`${speech.id} content`, data.paragraphs);
+      }
+    } catch (error) {
+      errors.push(`${speech.id}: failed to read content_path ${speech.content_path}: ${error.message}`);
     }
-    paragraphIds.add(paragraph.id);
   }
 }
 
@@ -69,5 +73,19 @@ console.log(`Validated ${speeches.length} speeches.`);
 function requireString(object, field, prefix = object.id ?? "speech") {
   if (typeof object[field] !== "string" || object[field].trim() === "") {
     errors.push(`${prefix}: ${field} must be a non-empty string`);
+  }
+}
+
+function validateParagraphs(prefix, paragraphs) {
+  const paragraphIds = new Set();
+  for (const paragraph of paragraphs) {
+    requireString(paragraph, "id", `${prefix}: paragraph`);
+    requireString(paragraph, "en", `${prefix}: paragraph ${paragraph.id}`);
+    requireString(paragraph, "zh", `${prefix}: paragraph ${paragraph.id}`);
+
+    if (paragraphIds.has(paragraph.id)) {
+      errors.push(`${prefix}: duplicate paragraph id: ${paragraph.id}`);
+    }
+    paragraphIds.add(paragraph.id);
   }
 }

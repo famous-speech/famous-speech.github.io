@@ -10,6 +10,7 @@ const modes = [
 
 let selectedSpeechId = speeches[0]?.id;
 let mode = "bilingual";
+const contentCache = new Map();
 
 function formatDate(value) {
   return new Intl.DateTimeFormat("zh-CN", {
@@ -24,7 +25,6 @@ function selectedSpeech() {
 }
 
 function statusLabel(status) {
-  if (status === "authorized_pending_text") return "已授权，待录入";
   if (status === "published") return "已发布";
   return status;
 }
@@ -57,8 +57,24 @@ function sourceList(speech) {
     .join("");
 }
 
-function render() {
+async function loadParagraphs(speech) {
+  if (!speech.content_path) return speech.paragraphs;
+  if (contentCache.has(speech.id)) return contentCache.get(speech.id);
+  try {
+    const response = await fetch(`${speech.content_path}?v=20260727-2`);
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const data = await response.json();
+    contentCache.set(speech.id, data.paragraphs);
+    return data.paragraphs;
+  } catch (error) {
+    console.warn(`Failed to load ${speech.content_path}`, error);
+    return speech.paragraphs;
+  }
+}
+
+async function render() {
   const speech = selectedSpeech();
+  const paragraphs = await loadParagraphs(speech);
   app.innerHTML = `
     <div class="shell">
       <aside class="sidebar" aria-label="Speech list">
@@ -117,7 +133,7 @@ function render() {
         </div>
 
         <article class="article" data-mode="${mode}">
-          ${speech.paragraphs.map(paragraphHtml).join("")}
+          ${paragraphs.map(paragraphHtml).join("")}
         </article>
 
         <section class="source-panel">

@@ -8,7 +8,9 @@ export const speeches = [
     date: "1998-10-15",
     location: "University of Florida School of Business",
     location_zh: "佛罗里达大学商学院",
-    status: "authorized_pending_text",
+    status: "published",
+    content_path:
+      "content/speeches/warren-buffett-university-of-florida-1998/bilingual.json",
     summary:
       "Buffett spoke with MBA students about investing, business quality, reputation, personal habits, and decision-making.",
     summary_zh:
@@ -28,12 +30,12 @@ export const speeches = [
       }
     ],
     notes_zh:
-      "用户已确认取得发布授权。完整英文稿将按授权版本入库，并由英文原文生成中文译文。",
+      "用户已确认取得发布授权。英文稿按授权版本入库，中文由英文原文翻译生成。",
     paragraphs: [
       {
         id: "rights-review",
-        en: "Full authorized transcript pending text ingestion.",
-        zh: "已取得授权，完整英文稿待按授权版本录入。"
+        en: "Loading authorized transcript.",
+        zh: "正在加载已授权演讲稿。"
       }
     ]
   },
@@ -46,7 +48,9 @@ export const speeches = [
     date: "1995-06-01",
     location: "Harvard University",
     location_zh: "哈佛大学",
-    status: "authorized_pending_text",
+    status: "published",
+    content_path:
+      "content/speeches/charlie-munger-psychology-human-misjudgment-harvard-1995/bilingual.json",
     summary:
       "Munger presented a framework of psychological tendencies that can drive poor judgment, especially when several tendencies reinforce one another.",
     summary_zh:
@@ -62,12 +66,12 @@ export const speeches = [
       }
     ],
     notes_zh:
-      "按用户确认，采用 1995 年 Harvard 原始演讲版本，而不是后来修订版。用户已确认取得发布授权，完整英文稿将按授权版本入库。",
+      "按用户确认，采用 1995 年 Harvard 原始演讲版本，而不是后来修订版。用户已确认取得发布授权，英文稿按授权版本入库，中文由英文原文翻译生成。",
     paragraphs: [
       {
         id: "rights-review",
-        en: "Original 1995 Harvard transcript pending authorized text ingestion.",
-        zh: "1995 年哈佛原始演讲稿已取得授权，正文待按授权版本录入。"
+        en: "Loading authorized 1995 Harvard transcript.",
+        zh: "正在加载已授权的 1995 年哈佛原始演讲稿。"
       }
     ]
   }

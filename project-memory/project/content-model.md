@@ -6,7 +6,7 @@ Represent each speech as an auditable bilingual reading unit: English original, 
 
 ## Current Shape
 
-The first version stores speech data in `src/speeches.js` to avoid build complexity while the corpus is small.
+The first version stores speech metadata in `src/speeches.js` and full bilingual paragraphs in `content/speeches/<speech-id>/bilingual.json`.
 
 Each speech has:
 
@@ -18,7 +18,8 @@ Each speech has:
 - `status`
 - `summary` and `summary_zh`
 - `sources`
-- `paragraphs`
+- `content_path`
+- fallback `paragraphs`
 
 Each paragraph has the same stable `id` with both `en` and `zh`.
 
