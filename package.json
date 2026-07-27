@@ -1,0 +1,11 @@
+{
+  "name": "famous-speech.github.io",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4174",
+    "validate:content": "node scripts/validate-content.mjs",
+    "test": "npm run validate:content"
+  }
+}
